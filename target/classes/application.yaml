@@ -1,3 +1,8 @@
 spring:
   application:
     name: burnfolder
+burnfolder:
+  aws:
+    region: us-east-2
+  s3:
+    bucket-name: burnfolder-content

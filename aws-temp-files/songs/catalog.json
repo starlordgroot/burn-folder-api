@@ -1,0 +1,26 @@
+[
+    {
+        "id": "0001",
+        "title": "Everytime",
+        "artist": "boy pablo",
+        "durationSeconds": 178,
+        "audioKey": "songs/0001/boy-pablo_everytime.mp3",
+        "artworkKey": null
+    },
+    {
+        "id": "0002",
+        "title": "Our Lawyer Made Us Change the Name of This Song So We Wouldn't Get Sued",
+        "artist": "Fall Out Boy",
+        "durationSeconds": 188,
+        "audioKey": "songs/0002/fall-out-boy_our-lawyer-made-us-change-the-name-of-this-song-so-we-wouldnt-get-sued.mp3",
+        "artworkKey": null
+    },
+    {
+        "id": "0003",
+        "title": "Six Feet Under the Stars",
+        "artist": "All Time Low",
+        "durationSeconds": 215,
+        "audioKey": "songs/0003/all-time-low_six-feet-under-the-stars.mp3",
+        "artworkKey": null
+    }
+]

@@ -1,0 +1,10 @@
+[
+    {
+        "id": "001",
+        "title": "BURN FOLDER VOL. 001",
+        "description": "The first installment.",
+        "releaseDate": "2026-12-31",
+        "coverArtKey": null,
+        "songIds": ["0001", "0002", "0003"]
+    }
+]
