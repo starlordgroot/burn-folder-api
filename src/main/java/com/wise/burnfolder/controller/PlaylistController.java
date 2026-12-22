@@ -21,8 +21,8 @@ public class PlaylistController {
     }
 
     @GetMapping("/current")
-    public Playlist getCurrentPlaylist(){
-        return null;
+    public Playlist getCurrentPlaylist() {
+        return playlistService.getCurrentPlaylist();
     }
 
     @GetMapping
