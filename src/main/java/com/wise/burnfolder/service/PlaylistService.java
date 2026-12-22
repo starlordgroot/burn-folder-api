@@ -1,36 +1,70 @@
 package com.wise.burnfolder.service;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
-import com.wise.burnfolder.model.Playlist;
-import com.wise.burnfolder.model.Song;
+import com.wise.burnfolder.repository.SongRepository;
+import com.wise.burnfolder.model.PlaylistMetadata;
+import com.wise.burnfolder.model.SongMetadata;
+import com.wise.burnfolder.repository.PlaylistRepository;
 
 @Service
 public class PlaylistService {
 
-    public PlaylistService(){
+    private final SongRepository songRepository;
+    private final PlaylistRepository playlistRepository;
+
+    
+    public PlaylistService(
+            SongRepository songRepository,
+            PlaylistRepository playlistRepository) {
+
+        this.songRepository = songRepository;
+        this.playlistRepository = playlistRepository;
+    }
+
+    public PlaylistMetadata getCurrentPlaylistMetadata() {
+
+        // Find the most recently released playlist
+        List<PlaylistMetadata> playlistCatalogList = playlistRepository.getPlaylistCatalog();
+
+        PlaylistMetadata currentlySpinning = null;
+
+        for (PlaylistMetadata playlist : playlistCatalogList) {
+            if (isUnreleased(playlist)) {
+                continue;
+            }
+            if (currentlySpinning == null) {
+                currentlySpinning = playlist;
+            } else if (currentlySpinning.releaseDate()
+                    .isBefore(playlist.releaseDate())) {
+                currentlySpinning = playlist;
+            }
+        }
+
+        return currentlySpinning;
+
+    }
+
+    private Map<String, SongMetadata> getSongMap() {
+
+        List<SongMetadata> songs = songRepository.getSongCatalog();
+
+        Map<String, SongMetadata> songMap = new HashMap<>();
+
+        // Your implementation
         
-    }
 
-    public Playlist getCurrentPlaylist() {
-
-        // Create mock songs
-        Song song1 = new Song("001", "The Climb", "Miley Cyrus", 235, null, null);
-        Song song2 = new Song("002", "Dreams", "Fleetwood Mac", 257, null, null);
-        Song song3 = new Song("003", "Linger", "The Cranberries", 274, null, null);
-        Song song4 = new Song("004", "1979", "The Smashing Pumpkins", 266, null, null);
-        Song song5 = new Song("005", "Fade Into You", "Mazzy Star", 295, null, null);
-
-        List<Song> songs = List.of(song1, song2, song3, song4, song5);
-
-        // Construct and return a Playlist
-
-        Playlist playlist = new Playlist("001", "First Playlist", "First ever playlist.", null, null, songs);
-
-        return playlist;
+        return songMap;
 
     }
+
+    private boolean isUnreleased(PlaylistMetadata playlist) {
+        return playlist.releaseDate().isAfter(LocalDate.now());
+    }
+
 }
