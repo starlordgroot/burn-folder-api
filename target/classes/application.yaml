@@ -6,3 +6,5 @@ burnfolder:
     region: us-east-2
   s3:
     bucket-name: burnfolder-content
+  media:
+    base-url: https://your-distribution.cloudfront.net

@@ -21,13 +21,17 @@ public class PlaylistService {
     private final SongRepository songRepository;
     private final PlaylistRepository playlistRepository;
 
+    private final MediaService mediaService;
+
     
     public PlaylistService(
             SongRepository songRepository,
-            PlaylistRepository playlistRepository) {
+            PlaylistRepository playlistRepository,
+            MediaService mediaService) {
 
         this.songRepository = songRepository;
         this.playlistRepository = playlistRepository;
+        this.mediaService = mediaService;
     }
 
     public Playlist getCurrentPlaylist() {
@@ -52,7 +56,7 @@ public class PlaylistService {
 
     private Song toSong(SongMetadata songMetadata){
         return new Song(songMetadata.id(),songMetadata.title(),
-        songMetadata.artist(), songMetadata.durationSeconds(), songMetadata.audioKey(),songMetadata.artworkKey());
+        songMetadata.artist(), songMetadata.durationSeconds(), mediaService.generateMediaUrl(songMetadata.audioKey()),songMetadata.artworkKey());
     }
 
     private PlaylistMetadata getCurrentPlaylistMetadata() {
